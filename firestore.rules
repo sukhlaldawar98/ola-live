@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['displayName','email','ageConfirmed','coins','role','status','createdAt'])
+        && request.resource.data.ageConfirmed == true
+        && request.resource.data.coins == 100
+        && request.resource.data.role == 'user'
+        && request.resource.data.status == 'active';
+      // Wallet changes must be moved to trusted server-side Cloud Functions before any real-money use.
+      allow update, delete: if false;
+    }
+    match /reports/{reportId} {
+      allow create: if signedIn();
+      allow read, update, delete: if false;
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
