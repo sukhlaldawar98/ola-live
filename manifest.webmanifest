@@ -1,0 +1,10 @@
+{
+  "name": "Ola Live",
+  "short_name": "Ola Live",
+  "start_url": "/olalive/",
+  "scope": "/olalive/",
+  "display": "standalone",
+  "background_color": "#100b22",
+  "theme_color": "#100b22",
+  "icons": []
+}
